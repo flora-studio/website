@@ -1,0 +1,19 @@
+---
+import FaAngleDown from './svg/FaAngleDown.astro';
+import { Image } from 'astro:assets';
+import logo from '../images/logo.png';
+---
+<div class="hero min-h-screen relative">
+      <div class="hero-content text-center">
+        <div class="max-w-md">
+          <div class="avatar">
+            <div class="w-24 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
+              <Image src={logo} alt="Flora Studio" loading="eager" fetchpriority="high" width={96} height={96} />
+            </div>
+          </div>
+          <h1 class="text-5xl font-bold mt-6">Flora Studio</h1>
+          <p class="py-6 text-2xl">专注于二次元、独立游戏和软件开发</p>
+        </div>
+      </div>
+      <a href="#works" aria-label="浏览我们的项目" class="text-primary text-5xl absolute bottom-10 animate-bounce cursor-pointer"><FaAngleDown /></a>
+    </div>

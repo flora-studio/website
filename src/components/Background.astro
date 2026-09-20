@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import image0 from '../images/left.png';
+import image1 from '../images/right.png';
+---
+<div class="fixed left-0 top-0 right-0 bottom-0" style="image-rendering: pixelated" aria-hidden="true">
+      <Image src={image0} alt="background image" class="hidden sm:block !absolute bottom-0 origin-bottom-left scale-[2]" />
+      <Image src={image1} alt="background image"  class="hidden sm:block !absolute bottom-0 right-0 origin-bottom-right scale-[2]" />
+      <div class="w-full h-full backdrop-blur-sm" />
+    </div>

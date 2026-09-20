@@ -1,47 +1,9 @@
-.embla {
-  --slide-spacing: 1rem;
-  --dot-size: 0.9rem;
-  --dot-touch-size: 1.5rem;
-  --dot-shadow-size: 0.15rem;
-  --dot-color: hsl(var(--bc) / 0.2);
-  --dot-color-active: hsl(var(--bc));
-}
-
-.embla__viewport {
-  height: 200px;
-  overflow: hidden;
-}
-
-.embla__container {
-  display: flex;
-}
-
-.embla__slide {
-  flex: 0 0 var(--w, 90%);
-  min-width: 0;
-  margin-right: var(--slide-spacing);
-}
-
-.embla__dots {
-  @apply flex flex-wrap justify-center items-center mt-2;
-  margin-right: calc((var(--dot-touch-size) - var(--dot-size)) / 2 * -1);
-}
-
-.embla__dot {
-  @apply flex items-center justify-center cursor-pointer rounded-full;
-  width: var(--dot-touch-size);
-  height: var(--dot-touch-size);
-  background: none;
-}
-
-.embla__dot:after {
-  @apply flex items-center rounded-full;
-  box-shadow: inset 0 0 0 var(--dot-shadow-size) var(--dot-color);
-  width: var(--dot-size);
-  height: var(--dot-size);
-  content: '';
-}
-
-.embla__dot--selected:after {
-  box-shadow: inset 0 0 0 var(--dot-shadow-size) var(--dot-color-active);
-}
+.embla__viewport { overflow-x: auto; }
+.embla.is-ready .embla__viewport { overflow: hidden; touch-action: pan-y pinch-zoom; }
+.embla__container { display: flex; gap: 1rem; }
+.embla__slide { display: block; flex: 0 0 var(--slide-width); min-width: 0; }
+.embla__slide img { width: 100%; height: 200px; object-fit: contain; }
+.embla__dots { display: flex; flex-wrap: wrap; justify-content: center; margin-top: .5rem; }
+.embla__dot { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; cursor: pointer; }
+.embla__dot::after { content: ''; width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid color-mix(in oklab, var(--color-base-content) 25%, transparent); }
+.embla__dot[aria-current="true"]::after { border-color: var(--color-base-content); background: var(--color-base-content); }

@@ -1,10 +1,9 @@
-import React from 'react'
-import { Platform } from '../components/svg/platform'
+import type { Platform } from './platform'
 
-type Work = {
+export type Work = {
   id: string
   name: string
-  desc: React.JSX.Element | string
+  desc: { text: string; emphasized?: boolean }[]
   links: { platform: Platform, url: string }[]
 }
 
@@ -12,13 +11,7 @@ const works: Work[] = [
   {
     id: 'mobrei-house',
     name: '茂灵馆',
-    desc: (
-      <>
-        <p>《灵能百分百》同人游戏，CP：茂灵</p>
-        <p>你将扮演小酒窝，阻止五百年后仍因灵幻死亡暴走的茂夫。</p>
-        <p className="italic text-sm text-base-content/70">发布后广受好评，在小红书、抖音、微博、B 站等多个平台都有玩家单独开帖记录。</p>
-      </>
-    ),
+    desc: [{"text": "《灵能百分百》同人游戏，CP：茂灵"}, {"text": "你将扮演小酒窝，阻止五百年后仍因灵幻死亡暴走的茂夫。"}, {"text": "发布后广受好评，在小红书、抖音、微博、B 站等多个平台都有玩家单独开帖记录。", "emphasized": true}],
     links: [
       {
         platform: 'windows',
@@ -41,13 +34,7 @@ const works: Work[] = [
   {
     id: 'fishing',
     name: '偷偷钓个鱼',
-    desc: (
-      <>
-        <p>摸鱼必备小游戏</p>
-        <p>通过不断钓鱼，来制作料理、解锁图鉴、购买手办、获得宠物以及布置鱼缸吧！</p>
-        <p className="italic text-sm text-base-content/70">迄今已有 10w+ 游玩，TapTap 最高排名热门休闲榜 #15</p>
-      </>
-    ),
+    desc: [{"text": "摸鱼必备小游戏"}, {"text": "通过不断钓鱼，来制作料理、解锁图鉴、购买手办、获得宠物以及布置鱼缸吧！"}, {"text": "迄今已有 10w+ 游玩，TapTap 最高排名热门休闲榜 #15", "emphasized": true}],
     links: [
       {
         platform: 'web',
@@ -78,13 +65,7 @@ const works: Work[] = [
   {
     id: 'paotuan',
     name: '跑团 IO',
-    desc: (
-      <>
-        <p>不只是骰子，更是跑团解决方案。</p>
-        <p>跑团 IO 致力于提供便捷的跑团体验。无需任何代码知识与服务器成本，即可搭建自己的跑团平台/机器人，并享受多种实用的跑团功能。</p>
-        <p className="italic text-sm text-base-content/70">发布至今，已帮助 8000 位骰主搭建了自己的骰子。</p>
-      </>
-    ),
+    desc: [{"text": "不只是骰子，更是跑团解决方案。"}, {"text": "跑团 IO 致力于提供便捷的跑团体验。无需任何代码知识与服务器成本，即可搭建自己的跑团平台/机器人，并享受多种实用的跑团功能。"}, {"text": "发布至今，已帮助 8000 位骰主搭建了自己的骰子。", "emphasized": true}],
     links: [
       {
         platform: 'web',
@@ -107,13 +88,7 @@ const works: Work[] = [
   {
     id: 'es2',
     name: 'ES2 抽卡模拟器',
-    desc: (
-      <>
-        <p>《偶像梦幻祭2》抽卡模拟器，缓解抽卡瘾的最佳工具</p>
-        <p className="italic text-sm text-base-content/70">截至 2024 年 6 月，总计 25.5w 人使用，用户来自中国、美国、日本、韩国、马来西亚等 50 个国家</p>
-        <p className="italic text-sm text-base-content/70">高峰期每半小时同时在线人数 6500+，抽卡次数 20w+</p>
-      </>
-    ),
+    desc: [{"text": "《偶像梦幻祭2》抽卡模拟器，缓解抽卡瘾的最佳工具"}, {"text": "截至 2024 年 6 月，总计 25.5w 人使用，用户来自中国、美国、日本、韩国、马来西亚等 50 个国家", "emphasized": true}, {"text": "高峰期每半小时同时在线人数 6500+，抽卡次数 20w+", "emphasized": true}],
     links: [
       {
         platform: 'web',
@@ -136,13 +111,7 @@ const works: Work[] = [
   {
     id: 'jingnuan',
     name: '鲸暖的小窝',
-    desc: (
-      <>
-        <p>扮演可爱的鲸暖，在海滩上不断寻宝贝壳、乐器碎片、音乐灵感等，并通过谱曲的方式，组合出独属于自己的 BGM 。</p>
-        <p>和 Warsic 音乐社团合作的商单。我方主要负责创意的统筹落地、项目的协助管理，以及核心程序实现等重要工作。</p>
-        <p className="italic text-sm text-base-content/70">TapTap 最高排名新品榜 #18</p>
-      </>
-    ),
+    desc: [{"text": "扮演可爱的鲸暖，在海滩上不断寻宝贝壳、乐器碎片、音乐灵感等，并通过谱曲的方式，组合出独属于自己的 BGM 。"}, {"text": "和 Warsic 音乐社团合作的商单。我方主要负责创意的统筹落地、项目的协助管理，以及核心程序实现等重要工作。"}, {"text": "TapTap 最高排名新品榜 #18", "emphasized": true}],
     links: [
       {
         platform: 'web',

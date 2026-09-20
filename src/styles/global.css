@@ -1,61 +1,25 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-body {
-  @apply bg-base-200;
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: winter --default, night;
 }
-
-.btn-circle.btn-sm {
-  height: 2rem;
-  width: 2rem;
-  border-radius: 9999px;
-  padding: 0px;
+@theme {
+  --breakpoint-xs: 29.6875rem;
 }
-
-.menu li {
-  position: relative;
-  display: flex;
-  flex-shrink: 0;
-  flex-direction: column;
-  flex-wrap: wrap;
-  align-items: stretch;
+body { @apply bg-base-200; }
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 5rem; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; }
 }
+.navbar-brand { visibility: hidden; }
+.navbar.is-scrolled { @apply bg-base-100; }
+.navbar.is-scrolled .navbar-brand { visibility: visible; }
+.site-popup { position: fixed; margin: 0; max-width: calc(100vw - 1rem); }
+.site-popup::backdrop { background: transparent; }
 
-.menu li a {
-  padding: 0.5rem 1rem;
-  text-align: left;
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter;
-  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
-  transition-duration: 200ms;
-  border-radius: var(--rounded-btn, 0.5rem);
-  text-wrap: balance;
-  display: grid;
-  grid-auto-flow: column;
-  align-content: flex-start;
-  align-items: center;
-  gap: 0.5rem;
-  grid-auto-columns: minmax(auto, max-content) auto max-content;
-  user-select: none;
-}
-
-.submenu-a::after {
-  justify-self: end;
-  display: block;
-  margin-top: -0.5rem;
-  height: 0.5rem;
-  width: 0.5rem;
-  transform: rotate(45deg);
-  transition-property: transform, margin-top;
-  transition-duration: 0.3s;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  content: "";
-  transform-origin: 75% 75%;
-  box-shadow: 2px 2px;
-  pointer-events: none;
-}
-
-.submenu-a.open::after {
-  transform: rotate(225deg);
-  margin-top: 0;
+@supports not selector(:popover-open) {
+  .site-popup { display: none; z-index: 30; }
+  .site-popup[data-open="true"] { display: block; }
 }

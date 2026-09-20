@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Background from '../components/Background.astro';
+import NavBar from '../components/NavBar.astro';
+import Splash from '../components/Splash.astro';
+import WorksPanel from '../components/WorksPanel';
+import MembersPanel from '../components/MembersPanel.astro';
+import ServicePanel from '../components/ServicePanel.astro';
+import Footer from '../components/Footer.astro';
+import { prepareWorks } from '../data/work-images';
+const works = await prepareWorks();
+---
+<Layout>
+  <Background /><NavBar /><Splash />
+  <main class="px-4 relative">
+    <WorksPanel works={works} client:visible={{ rootMargin: '200px' }} />
+    <MembersPanel /><ServicePanel />
+  </main>
+  <Footer />
+</Layout>
+<script>import '../scripts/site';</script>

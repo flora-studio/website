@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../images/logo.png';
+import works from '../data/works';
+---
+<header class="navbar fixed top-0 inset-x-0 z-20 gap-1" id="site-navbar">
+  <a href="#top" class="navbar-brand flex-1 flex items-center gap-3 pl-2 sm:pl-6 min-w-0" aria-label="Flora Studio 首页">
+    <Image src={logo} alt="" width={40} height={40} class="rounded-full shrink-0" />
+    <span class="hidden xs:inline text-xl font-bold">Flora Studio</span>
+  </a>
+  <nav aria-label="主导航" class="flex items-center shrink-0">
+    <ul class="menu menu-horizontal px-1">
+      <li><button type="button" popovertarget="works-menu" aria-label="项目菜单">项目 ▾</button></li>
+      <li><a href="#members">成员</a></li>
+      <li><a href="#service">联系</a></li>
+    </ul>
+    <label class="swap swap-rotate mx-2">
+      <input id="theme-toggle" type="checkbox" aria-label="夜间主题" />
+      <span aria-hidden="true" class="swap-off text-2xl">☀</span>
+      <span aria-hidden="true" class="swap-on text-2xl">☾</span>
+    </label>
+  </nav>
+</header>
+<div id="works-menu" popover class="site-popup rounded-box bg-base-100 shadow-xl p-2">
+  <ul class="menu w-44">{works.map(work => <li><a href={`#work-${work.id}`}>{work.name}</a></li>)}</ul>
+</div>

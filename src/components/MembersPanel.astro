@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import image0 from '../images/kara.png';
+import image1 from '../images/maca.png';
+---
+
+      <div id="members" class="pt-32 pb-12">
+        <h2 class="text-center text-4xl font-bold">我们是谁？</h2>
+      </div>
+      <div class="flex flex-col xs:flex-row gap-4 items-center xs:items-stretch justify-center">
+        <div class="w-full max-w-80 card bg-base-100 shadow-xl">
+          <div class="card-body items-center text-center">
+            <div class="avatar">
+              <div class="w-20 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
+                <Image src={image0} alt="avatar of Kara" width={80} height={80} />
+              </div>
+            </div>
+            <h2 class="card-title mt-2">Kara</h2>
+            <ul class="list-disc text-left">
+              <li>策划 & 编剧 & 美术 & 测试</li>
+              <li>资深二次元，游戏撰稿人</li>
+              <li>就职过多家知名游戏公司</li>
+              <li>专攻：休闲、经营、解谜、剧情</li>
+            </ul>
+          </div>
+        </div>
+        <div class="w-full max-w-80 card bg-base-100 shadow-xl">
+          <div class="card-body items-center text-center">
+            <div class="avatar">
+              <div class="w-20 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
+                <Image src={image1} alt="avatar of Maca" width={80} height={80} />
+              </div>
+            </div>
+            <h2 class="card-title mt-2">Maca</h2>
+            <ul class="list-disc text-left">
+              <li>程序</li>
+              <li>多年软件开发经验</li>
+              <li>参与过国民级 APP 研发</li>
+              <li>专注于大前端领域</li>
+            </ul>
+          </div>
+        </div>
+      </div>

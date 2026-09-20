@@ -1,0 +1,26 @@
+---
+import '../styles/global.css';
+import '../styles/embla.css';
+const { title = '芙露拉工作室 | Flora Studio' } = Astro.props;
+---
+<!doctype html>
+<html lang="zh" data-theme="winter">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content="专注于二次元、独立游戏和软件开发" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <script is:inline>
+      try { document.documentElement.dataset.theme = localStorage.getItem('night') === 'true' ? 'night' : 'winter'; } catch { /* Use the default theme. */ }
+    </script>
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-204S9ZJ7Q6"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(...args){dataLayer.push(args);}
+      gtag('js', new Date());
+      gtag('config', 'G-204S9ZJ7Q6');
+    </script>
+  </head>
+  <body id="top"><slot /></body>
+</html>
