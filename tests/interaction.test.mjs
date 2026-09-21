@@ -8,7 +8,7 @@ import WorksPanel from '../src/components/WorksPanel/index.tsx';
 
 const image = { src: '/test.webp', width: 100, height: 200, srcSet: '/test.webp 100w', sources: [{src:'/test.webp', width:100, height:200}] };
 const works = ['alpha', 'beta'].map(id => ({
-  id, name: id, desc: [{ text: `${id} description` }], links: [{ platform: 'web', url: 'https://example.com' }],
+  id, name: id, desc: [{ text: `${id} description` }], links: [{ platform: 'web', iconSrc: '/test-icon.svg', url: 'https://example.com' }],
   icon: image, images: [{ thumb: image, picture: image, alt: `${id} screenshot` }],
 }));
 

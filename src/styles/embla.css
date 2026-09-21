@@ -1,9 +1,10 @@
 .embla__viewport { overflow-x: auto; }
 .embla.is-ready .embla__viewport { overflow: hidden; touch-action: pan-y pinch-zoom; }
-.embla__container { display: flex; gap: 1rem; }
-.embla__slide { display: block; flex: 0 0 var(--slide-width); min-width: 0; }
+.embla__container { display: flex; }
+/* Embla measures the last slide's margin to preserve spacing at the loop seam. */
+.embla__slide { display: block; flex: 0 0 var(--slide-width); min-width: 0; margin-right: 1rem; }
 .embla__slide img { width: 100%; height: 200px; object-fit: contain; }
-.embla__dots { display: flex; flex-wrap: wrap; justify-content: center; margin-top: .5rem; }
-.embla__dot { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; cursor: pointer; }
-.embla__dot::after { content: ''; width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid color-mix(in oklab, var(--color-base-content) 25%, transparent); }
-.embla__dot[aria-current="true"]::after { border-color: var(--color-base-content); background: var(--color-base-content); }
+.embla__dots { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; margin-top: .5rem; margin-right: -.3rem; }
+.embla__dot { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; cursor: pointer; }
+.embla__dot::after { content: ''; width: .9rem; height: .9rem; border-radius: 50%; box-shadow: inset 0 0 0 .15rem color-mix(in oklab, var(--color-base-content) 20%, transparent); }
+.embla__dot[aria-current="true"]::after { box-shadow: inset 0 0 0 .15rem var(--color-base-content); }

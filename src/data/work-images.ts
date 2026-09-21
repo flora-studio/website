@@ -1,10 +1,15 @@
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import works, { type Work } from './works';
+import { platformIconUrls } from './platform-icon-urls';
 
 export type ImageResource = { src: string; width: number; height: number; srcSet: string; sources: { src: string; width: number; height: number }[] };
 export type WorkImage = { thumb: ImageResource; picture: ImageResource; alt: string };
-export type PreparedWork = Work & { icon: ImageResource; images: WorkImage[] };
+export type PreparedWork = Omit<Work, 'links'> & {
+  icon: ImageResource;
+  images: WorkImage[];
+  links: (Work['links'][number] & { iconSrc: string })[];
+};
 
 const screenshots = import.meta.glob<{ default: ImageMetadata }>('../images/works/*/*.{png,jpg,jpeg,webp}', { eager: true });
 const icons = import.meta.glob<{ default: ImageMetadata }>('../images/work-icons/*.{png,jpg,webp}', { eager: true });
@@ -27,7 +32,7 @@ export async function prepareWorks(): Promise<PreparedWork[]> {
     const files = Object.entries(screenshots).filter(([path]) => path.includes(`/works/${work.id}/`))
       .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }));
     if (!files.length) throw new Error(`Missing screenshots for ${work.id}`);
-    return { ...work, icon: await resource(icon, 32), images: await Promise.all(files.map(async ([, file], index) => ({
+    return { ...work, links: work.links.map(link => ({ ...link, iconSrc: platformIconUrls[link.platform] })), icon: await resource(icon, 32), images: await Promise.all(files.map(async ([, file], index) => ({
       thumb: await resource(file.default, 200), picture: await resource(file.default, 1000), alt: `${work.name}，截图 ${index + 1}`,
     }))) };
   }));

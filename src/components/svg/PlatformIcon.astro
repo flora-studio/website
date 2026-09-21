@@ -1,9 +1,0 @@
----
-import type { HTMLAttributes } from 'astro/types';
-import type { Platform } from '../../data/platform';
-import { platformIcons } from '../../data/platform-icons';
-type Props = HTMLAttributes<'svg'> & { platform: Platform };
-const { platform, ...props } = Astro.props;
-const icon = platformIcons[platform];
----
-<svg aria-hidden="true" fill="currentColor" viewBox={icon.viewBox} width="1em" height="1em" {...props} set:html={icon.body} />

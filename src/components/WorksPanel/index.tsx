@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type 
 import useEmblaCarousel from 'embla-carousel-react';
 import type { LightboxExternalProps } from 'yet-another-react-lightbox';
 import type { PreparedWork, WorkImage } from '../../data/work-images';
-import { PlatformIcon } from '../svg/platform';
+import { PlatformIcon } from '../PlatformIcon';
 
 export default function WorksPanel({ works }: { works: PreparedWork[] }) {
   // The server and the first client render expose every work. Enhance only after hydration.
@@ -23,17 +23,17 @@ export default function WorksPanel({ works }: { works: PreparedWork[] }) {
     <h2 id="works" className="text-center text-4xl font-bold pt-32 pb-12">我们的<span className="text-accent">项目</span>有……</h2>
     <div className="flex flex-col sm:flex-row gap-4 items-start max-w-4xl mx-auto">
       <nav aria-label="选择项目" className="card sm:w-48 w-full shrink-0 bg-base-100 shadow-xl">
-        <ul className="menu menu-horizontal sm:menu-vertical p-4 w-full">
+        <ul className="menu menu-horizontal sm:menu-vertical gap-2 p-2 w-full">
           {works.map(work => <li key={work.id}><a href={`#work-${work.id}`} aria-current={selected === work.id ? 'true' : undefined} className={selected === work.id ? 'menu-active' : ''}>{work.name}</a></li>)}
         </ul>
       </nav>
       <div className="flex-1 min-w-0 w-full space-y-4">
-        {works.map(work => <article key={work.id} id={`work-${work.id}`} hidden={selected !== null && selected !== work.id} className="card bg-base-100 shadow-xl" aria-labelledby={`title-${work.id}`}>
+        {works.map(work => <article key={work.id} id={`work-${work.id}`} hidden={selected !== null && selected !== work.id} className="card card-lg bg-base-100 shadow-xl" aria-labelledby={`title-${work.id}`}>
           <div className="card-body min-w-0">
             <Gallery key={`${work.id}-${selected === work.id}`} images={work.images} active={selected === work.id} />
             <h3 id={`title-${work.id}`} className="card-title my-2"><img src={work.icon.src} srcSet={work.icon.srcSet} sizes="32px" width={32} height={32} loading="lazy" alt="" className="rounded" />{work.name}</h3>
             {work.desc.map((paragraph, i) => <p key={i} className={paragraph.emphasized ? 'italic text-sm text-base-content/70' : undefined}>{paragraph.text}</p>)}
-            <div className="card-actions mt-4">{work.links.map(link => <a key={link.platform} className="btn btn-circle btn-sm" href={link.url} target="_blank" rel="noreferrer" aria-label={`${work.name}：${link.platform}`}><PlatformIcon platform={link.platform} /></a>)}</div>
+            <div className="card-actions mt-4">{work.links.map(link => <a key={link.platform} className="btn btn-circle btn-sm" href={link.url} target="_blank" rel="noreferrer" aria-label={`${work.name}：${link.platform}`}><PlatformIcon src={link.iconSrc} /></a>)}</div>
           </div>
         </article>)}
       </div>

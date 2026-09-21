@@ -1,0 +1,8 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { Platform } from '../data/platform';
+import { platformIconUrls } from '../data/platform-icon-urls';
+type Props = HTMLAttributes<'span'> & { platform: Platform };
+const { platform, class: className, ...props } = Astro.props;
+---
+<span {...props} aria-hidden="true" class:list={['platform-icon', className]} style={`--icon-url: url(${JSON.stringify(platformIconUrls[platform])})`} />
