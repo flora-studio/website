@@ -69,10 +69,10 @@ test('native-script fallback supports popup dismissal, focus and persisted theme
   const dom = new JSDOM(`<!doctype html><html data-theme="winter"><body>
     <header id="site-navbar"></header><input id="theme-toggle" type="checkbox">
     <button popovertarget="works-menu">项目</button>
-    <div class="site-popup" id="works-menu" popover><a href="#work-alpha">alpha</a></div>
+    <div class="site-popup" id="works-menu"><a href="#work-alpha">alpha</a></div>
     <button id="outside">outside</button>
   </body></html>`, { url: 'https://example.com/' });
-  // Exercise the fallback used by browsers without the Popover API.
+  // Omit the popover attribute too, since jsdom still hides [popover] after removing the API.
   delete dom.window.HTMLElement.prototype.showPopover;
   const saved = new Map();
   for (const [key, value] of Object.entries({

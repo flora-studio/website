@@ -4,7 +4,7 @@ Astro 静态网站。页面主体使用 Astro / HTML，只有作品展示区使�
 
 ## 开发与检查
 
-使用 Node **24.16.0**（见 `.nvmrc`）和 pnpm **12.5.1**（见 `packageManager`）。启用 Corepack 后运行：
+使用 Node **24.16.0**（见 `.nvmrc`）和 pnpm **12.30.1**（见 `packageManager`）。启用 Corepack 后运行：
 
 ```sh
 pnpm install --frozen-lockfile
